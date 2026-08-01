@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: ['./index.html', './src/**/*.{js,jsx}'],
+    content: [
+        "./index.html",
+        "./src/**/*.{js,ts,jsx,tsx}",
+    ],
     theme: {
         extend: {
             colors: {
@@ -19,16 +22,11 @@ export default {
             },
             animation: {
                 'float-slow': 'float 8s ease-in-out infinite',
-                shimmer: 'shimmer 2.5s linear infinite',
             },
             keyframes: {
                 float: {
                     '0%,100%': { transform: 'translateY(0) rotate(0deg)' },
                     '50%': { transform: 'translateY(-18px) rotate(1deg)' },
-                },
-                shimmer: {
-                    '0%': { backgroundPosition: '-200% 0' },
-                    '100%': { backgroundPosition: '200% 0' },
                 },
             },
         },
