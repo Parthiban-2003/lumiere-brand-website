@@ -1,14 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 export function useCursor() {
-    const dotRef = useRef(null);
-    const ringRef = useRef(null);
-
     useEffect(() => {
-        if (window.matchMedia('(pointer: coarse)').matches) return; 
-        const dot = dotRef.current;
-        const ring = ringRef.current;
-        if (!dot || !ring) return;
+        if (typeof window === 'undefined' || window.matchMedia('(pointer: coarse)').matches) return;
+
+        const dot = document.createElement('div');
+        const ring = document.createElement('div');
+        dot.className = 'cursor-dot';
+        ring.className = 'cursor-ring';
+        document.body.appendChild(dot);
+        document.body.appendChild(ring);
 
         let mx = window.innerWidth / 2, my = window.innerHeight / 2;
         let rx = mx, ry = my;
@@ -16,8 +17,11 @@ export function useCursor() {
 
         const onMove = (e) => { mx = e.clientX; my = e.clientY; };
         const onOver = (e) => {
-            if (e.target.closest('a, button, [data-cursor="hover"]')) ring.classList.add('hover');
-            else ring.classList.remove('hover');
+            if (e.target.closest('a, button, [data-cursor="hover"]')) {
+                ring.classList.add('hover');
+            } else {
+                ring.classList.remove('hover');
+            }
         };
 
         const loop = () => {
@@ -36,8 +40,8 @@ export function useCursor() {
             window.removeEventListener('mousemove', onMove);
             document.removeEventListener('mouseover', onOver);
             cancelAnimationFrame(rafId);
+            dot.remove();
+            ring.remove();
         };
     }, []);
-
-    return { dotRef, ringRef };
 }
