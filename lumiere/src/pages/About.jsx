@@ -34,6 +34,10 @@ export default function About() {
     const anatomyRef = useRef(null);
     const anatomyInView = useInView(anatomyRef, { once: true, margin: '-100px' });
 
+    const currentYear = new Date().getFullYear();
+    const name = "Webtechky";
+    const title = "Founder & Master Artisan";
+
     return (
         <div className="pt-32 pb-20 px-6 lg:px-10 min-h-screen bg-ink overflow-hidden">
             <div className="max-w-7xl mx-auto">
@@ -49,7 +53,7 @@ export default function About() {
                         Framing legacies, <br /><span className="text-gold italic">not just photographs.</span>
                     </h1>
                     <p className="text-white/60 text-lg leading-relaxed">
-                        Since 2009, Aurevia has been the silent guardian of India's most cherished memories. We don't just build frames; we engineer heirlooms.
+                        Since {currentYear}, Aurevia has been the silent guardian of India's most cherished memories. We don't just build frames; we engineer heirlooms.
                     </p>
                 </motion.div>
 
@@ -68,8 +72,8 @@ export default function About() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                         <div className="absolute bottom-8 left-8">
-                            <div className="font-display text-2xl text-white">Arjun Mehta</div>
-                            <div className="text-gold text-xs tracking-[0.3em] uppercase mt-1">Founder & Master Artisan</div>
+                            <div className="font-display text-2xl text-white">{name}</div>
+                            <div className="text-gold text-xs tracking-[0.3em] uppercase mt-1">{title}</div>
                         </div>
                     </motion.div>
 
@@ -112,7 +116,7 @@ export default function About() {
                             transition={{ delay: 0.5 }}
                             className="font-display text-4xl text-gold italic mb-2"
                         >
-                            Arjun
+                            {name}
                         </motion.div>
                     </div>
                 </div>
